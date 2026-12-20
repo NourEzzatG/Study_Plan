@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>خطة الفاينال الذكية | Finals Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0b0b0f;
+      --bg-card: #14141b;
+      --bg-card-hover: #1b1b24;
+      --bg-elevated: #1e1e29;
+      --border: #2a2a38;
+      --text-main: #f4f4f6;
+      --text-muted: #9ca3af;
+      --accent: #f97316;
+      --accent-soft: rgba(249, 115, 22, 0.14);
+      --accent-gold: #fbbf24;
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --warning: #eab308;
+      --warning-soft: rgba(234, 179, 8, 0.14);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --radius: 16px;
+    }
+
+    [data-theme="light"] {
+      --bg-main: #f5f6fa;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f9fafb;
+      --bg-elevated: #eef0f6;
+      --border: #e2e5ef;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --accent: #ea580c;
+      --accent-soft: rgba(234, 88, 12, 0.12);
+      --accent-gold: #d97706;
+      --success: #16a34a;
+      --success-soft: rgba(22, 163, 74, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --warning: #ca8a04;
+      --warning-soft: rgba(202, 138, 4, 0.12);
+      --shadow: 0 6px 20px rgba(17, 24, 39, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: 60px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .brand h1 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #fb923c);
+      color: #fff;
+      border: none;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: transparent;
+    }
+
+    .date-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--bg-elevated);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+    }
+
+    .date-bar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .date-input {
+      font-family: inherit;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .overall-progress {
+      margin-top: 8px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-gold));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .subject-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .subject-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .subject-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .subject-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-left: 5px;
+    }
+
+    .subject-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .mini-track {
+      height: 5px;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 8px;
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), #fb923c);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+    }
+
+    .badge-count {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+
+    .tab-btn:not(.active) .badge-count {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+    }
+
+    .legend-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 14px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .legend-items {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .legend-key {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .key-pill {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0 6px;
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .day-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .day-card.is-today {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent-soft);
+    }
+
+    .day-card.is-exam {
+      border-color: var(--accent-gold);
+    }
+
+    .day-header {
+      padding: 12px 16px;
+      background: var(--bg-elevated);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .day-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .day-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .tag-today { background: var(--accent); color: #fff; }
+    .tag-exam { background: var(--accent-gold); color: #111; }
+
+    .day-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .day-empty {
+      text-align: center;
+      padding: 14px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .task-item:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent);
+    }
+
+    .task-item.done {
+      opacity: 0.62;
+    }
+
+    .task-item.done .task-title {
+      text-decoration: line-through;
+    }
+
+    .task-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-checkbox {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--border);
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      transition: all 0.2s ease;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .task-item.done .task-checkbox {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .task-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      word-wrap: break-word;
+      margin-bottom: 4px;
+    }
+
+    .task-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .sub-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: #fff;
+    }
+
+    .meta-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .carried-badge {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: none;
+    }
+
+    .task-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .icon-btn.delete-btn:hover {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .notice {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal h3 {
+      font-size: 1.08rem;
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-muted);
+    }
+
+    .form-control {
+      width: 100%;
+      font-family: inherit;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-size: 0.88rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--accent);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+      z-index: 2000;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">
+          <h1>خطة الفاينال الذكية ⚡</h1>
+          <p>متابعة يومية مع ترحيل تلقائي وإعادة توازن ذكية للمهام</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn" id="themeToggleBtn" title="تبديل المظهر">☀️ الوضع الفاتح</button>
+          <button class="btn btn-primary" id="addTaskBtn">➕ إضافة مهمة</button>
+          <button class="btn" id="rebalanceBtn" title="توزيع ذكي للمهام المتأخرة">⚖️ إعادة توازن</button>
+          <button class="btn" id="exportBtn" title="حفظ نسخة احتياطية">💾 تصدير</button>
+          <button class="btn" id="importBtn" title="استعادة نسخة احتياطية">📂 استيراد</button>
+          <button class="btn btn-danger" id="resetBtn" title="إعادة الجدول للوضع الافتراضي">🔄 إعادة ضبط</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" />
+        </div>
+      </div>
+
+      <div class="date-bar">
+        <div class="date-bar-group">
+          <span>📆 تاريخ اليوم (للمتابعة والترحيل):</span>
+          <input type="date" id="activeDateInput" class="date-input" min="2026-12-20" max="2027-01-19" />
+          <button class="btn" id="resetTodayBtn" style="padding: 5px 10px;">اليوم الحقيقي</button>
+        </div>
+        <div id="carryStatusText" style="font-weight:700; color:var(--accent);"></div>
+      </div>
+
+      <div class="overall-progress">
+        <div class="progress-header">
+          <span>الإنجاز الكلي للفاينال</span>
+          <span id="overallStatsText">0 / 0 (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="overallProgressBar" style="width: 0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="subjects-grid" id="subjectsGrid"></section>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="timeline">📅 الجدول الزمني</button>
+      <button class="tab-btn" data-tab="today">🎯 مهام اليوم <span class="badge-count" id="todayCount">0</span></button>
+      <button class="tab-btn" data-tab="subject">📚 حسب المادة</button>
+      <button class="tab-btn" data-tab="overdue">⏳ المرحلة <span class="badge-count" id="carriedCount">0</span></button>
+    </nav>
+
+    <div class="legend-bar">
+      <div class="legend-items">
+        <span class="legend-key"><span class="key-pill">→</span> تقديم ليوم سابق</span>
+        <span class="legend-key"><span class="key-pill">←</span> ترحيل ليوم تالٍ</span>
+        <span class="legend-key"><span class="key-pill">×</span> حذف المهمة</span>
+      </div>
+      <span>الحفظ تلقائي في المتصفح</span>
+    </div>
+
+    <div class="filter-pills" id="subjectFilterPills" style="display:none;"></div>
+
+    <main id="contentArea"></main>
+  </div>
+
+  <!-- Add Task Modal -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <h3>➕ إضافة مهمة جديدة</h3>
+      <div class="form-group">
+        <label>عنوان المهمة</label>
+        <input type="text" id="newTaskTitle" class="form-control" placeholder="مثال: مراجعة شيت 2" />
+      </div>
+      <div class="form-group">
+        <label>المادة</label>
+        <select id="newTaskSubject" class="form-control"></select>
+      </div>
+      <div class="form-group">
+        <label>التاريخ</label>
+        <input type="date" id="newTaskDate" class="form-control" min="2026-12-20" max="2027-01-19" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn" id="cancelAddBtn">إلغاء</button>
+        <button class="btn btn-primary" id="confirmAddBtn">حفظ المهمة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="modal-backdrop" id="deleteModal">
+    <div class="modal">
+      <h3>⚠️ تأكيد الحذف</h3>
+      <p id="deleteModalText" style="font-size:0.9rem; color:var(--text-muted); margin-bottom:10px;"></p>
+      <div class="modal-actions">
+        <button class="btn" id="cancelDeleteBtn">إلغاء</button>
+        <button class="btn btn-danger" id="confirmDeleteBtn">نعم، احذفها</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'finals_planner_comm_v1';
+    const THEME_KEY = 'finals_planner_comm_theme';
+
+    const SUBJECTS = {
+      waves:   { id: 'waves',   name: 'Waves',         fullName: 'Waves',                        exam: '2026-12-26', color: '#0ea5e9' },
+      dcomm:   { id: 'dcomm',   name: 'Digital Comm',  fullName: 'Digital Communication',        exam: '2027-01-02', color: '#f97316' },
+      law:     { id: 'law',     name: 'Law',           fullName: 'Professional Practice & Law',  exam: '2027-01-05', color: '#a855f7' },
+      digital: { id: 'digital', name: 'Digital CAD',   fullName: 'CAD for Digital Circuits',     exam: '2027-01-09', color: '#10b981' },
+      network: { id: 'network', name: 'Network',       fullName: 'Network',                      exam: '2027-01-12', color: '#ef4444' },
+      micro:   { id: 'micro',   name: 'Microprocessors', fullName: 'Microprocessors',            exam: '2027-01-19', color: '#eab308' }
+    };
+
+    const DAY_NOTES = {
+      '2026-12-26': { tag: '🎯 امتحان Waves', type: 'exam' },
+      '2027-01-02': { tag: '🎯 امتحان Digital Communication', type: 'exam' },
+      '2027-01-05': { tag: '🎯 امتحان Law', type: 'exam' },
+      '2027-01-09': { tag: '🎯 امتحان Digital CAD', type: 'exam' },
+      '2027-01-12': { tag: '🎯 امتحان Network', type: 'exam' },
+      '2027-01-19': { tag: '🎯 امتحان Microprocessors — مبروك الإجازة!', type: 'exam' }
+    };
+
+    const ALL_DATES = [];
+    (function buildDates() {
+      let d = new Date('2026-12-20T00:00:00');
+      const end = new Date('2027-01-19T00:00:00');
+      while (d <= end) {
+        ALL_DATES.push(d.toISOString().slice(0, 10));
+        d.setDate(d.getDate() + 1);
+      }
+    })();
+
+    const INITIAL_TASKS = [
+      // === Waves (Exam: 2026-12-26) - 4 Lec, 4 Sheets ===
+      { id: 'w1', subject: 'waves', date: '2026-12-20', title: 'Lec 1' },
+      { id: 'w2', subject: 'waves', date: '2026-12-20', title: 'Sheet 1' },
+      { id: 'w3', subject: 'waves', date: '2026-12-21', title: 'Lec 2' },
+      { id: 'w4', subject: 'waves', date: '2026-12-22', title: 'Sheet 2' },
+      { id: 'w5', subject: 'waves', date: '2026-12-23', title: 'Lec 3' },
+      { id: 'w6', subject: 'waves', date: '2026-12-23', title: 'Sheet 3' },
+      { id: 'w7', subject: 'waves', date: '2026-12-24', title: 'Lec 4' },
+      { id: 'w8', subject: 'waves', date: '2026-12-24', title: 'Sheet 4' },
+      { id: 'w9', subject: 'waves', date: '2026-12-25', title: 'المراجعة الشاملة (Waves)' },
+
+      // === Digital Communication (Exam: 2027-01-02) - 5 Chapters, 3 Sheets ===
+      { id: 'dc1', subject: 'dcomm', date: '2026-12-26', title: 'Chapter 1' },
+      { id: 'dc2', subject: 'dcomm', date: '2026-12-27', title: 'Sheet 1' },
+      { id: 'dc3', subject: 'dcomm', date: '2026-12-27', title: 'Chapter 2' },
+      { id: 'dc4', subject: 'dcomm', date: '2026-12-28', title: 'Chapter 3' },
+      { id: 'dc5', subject: 'dcomm', date: '2026-12-29', title: 'Sheet 2' },
+      { id: 'dc6', subject: 'dcomm', date: '2026-12-29', title: 'Chapter 4' },
+      { id: 'dc7', subject: 'dcomm', date: '2026-12-30', title: 'Chapter 5' },
+      { id: 'dc8', subject: 'dcomm', date: '2026-12-31', title: 'Sheet 3' },
+      { id: 'dc9', subject: 'dcomm', date: '2027-01-01', title: 'المراجعة الشاملة (Digital Communication)' },
+
+      // === Professional Practice & Law (Exam: 2027-01-05) - 6 Lec ===
+      { id: 'l1', subject: 'law', date: '2027-01-02', title: 'Lec 1' },
+      { id: 'l2', subject: 'law', date: '2027-01-02', title: 'Lec 2' },
+      { id: 'l3', subject: 'law', date: '2027-01-03', title: 'Lec 3' },
+      { id: 'l4', subject: 'law', date: '2027-01-03', title: 'Lec 4' },
+      { id: 'l5', subject: 'law', date: '2027-01-03', title: 'Lec 5' },
+      { id: 'l6', subject: 'law', date: '2027-01-03', title: 'Lec 6' },
+      { id: 'l7', subject: 'law', date: '2027-01-04', title: 'المراجعة الشاملة والحفظ (Law)' },
+
+      // === CAD for Digital Circuits (Exam: 2027-01-09) - 5 Lec, 3 Sheets ===
+      { id: 'd1', subject: 'digital', date: '2027-01-05', title: 'المحاضرة 1' },
+      { id: 'd2', subject: 'digital', date: '2027-01-05', title: 'الشيت 1' },
+      { id: 'd3', subject: 'digital', date: '2027-01-06', title: 'المحاضرة 2' },
+      { id: 'd4', subject: 'digital', date: '2027-01-06', title: 'المحاضرة 3' },
+      { id: 'd5', subject: 'digital', date: '2027-01-07', title: 'المحاضرة 4' },
+      { id: 'd6', subject: 'digital', date: '2027-01-07', title: 'الشيت 2' },
+      { id: 'd7', subject: 'digital', date: '2027-01-07', title: 'المحاضرة 5' },
+      { id: 'd8', subject: 'digital', date: '2027-01-08', title: 'الشيت 3' },
+      { id: 'd9', subject: 'digital', date: '2027-01-08', title: 'المراجعة الشاملة (Digital CAD)' },
+
+      // === Network (Exam: 2027-01-12) - 9 Lec ===
+      { id: 'n1', subject: 'network', date: '2027-01-09', title: 'Lec 1' },
+      { id: 'n2', subject: 'network', date: '2027-01-09', title: 'Lec 2' },
+      { id: 'n3', subject: 'network', date: '2027-01-10', title: 'Lec 3' },
+      { id: 'n4', subject: 'network', date: '2027-01-10', title: 'Lec 4' },
+      { id: 'n5', subject: 'network', date: '2027-01-10', title: 'Lec 5' },
+      { id: 'n6', subject: 'network', date: '2027-01-10', title: 'Lec 6' },
+      { id: 'n7', subject: 'network', date: '2027-01-11', title: 'Lec 7' },
+      { id: 'n8', subject: 'network', date: '2027-01-11', title: 'Lec 8' },
+      { id: 'n9', subject: 'network', date: '2027-01-11', title: 'Lec 9' },
+
+      // === Microprocessors (Exam: 2027-01-19) ===
+      { id: 'mp1',  subject: 'micro', date: '2027-01-12', title: 'Lecture 1' },
+      { id: 'mp2',  subject: 'micro', date: '2027-01-12', title: 'Quiz 1' },
+      { id: 'mp3',  subject: 'micro', date: '2027-01-13', title: 'Lecture 2' },
+      { id: 'mp4',  subject: 'micro', date: '2027-01-13', title: 'Quiz 2' },
+      { id: 'mp5',  subject: 'micro', date: '2027-01-13', title: 'Lecture 3' },
+      { id: 'mp6',  subject: 'micro', date: '2027-01-14', title: 'Sheet 1' },
+      { id: 'mp7',  subject: 'micro', date: '2027-01-14', title: 'Quiz 3' },
+      { id: 'mp8',  subject: 'micro', date: '2027-01-14', title: 'Lecture 4' },
+      { id: 'mp9',  subject: 'micro', date: '2027-01-15', title: 'Sheet 2' },
+      { id: 'mp10', subject: 'micro', date: '2027-01-15', title: 'Quiz 4' },
+      { id: 'mp11', subject: 'micro', date: '2027-01-15', title: 'Lecture 5' },
+      { id: 'mp12', subject: 'micro', date: '2027-01-16', title: 'Sheet 3' },
+      { id: 'mp13', subject: 'micro', date: '2027-01-16', title: 'MEC Quizzes' },
+      { id: 'mp14', subject: 'micro', date: '2027-01-17', title: 'Lecture 6' },
+      { id: 'mp15', subject: 'micro', date: '2027-01-17', title: 'Problems 1–6' },
+      { id: 'mp16', subject: 'micro', date: '2027-01-18', title: 'المراجعة الشاملة (Microprocessors)' }
+    ];
+
+    let state = {
+      tasks: [],
+      activeTab: 'timeline',
+      selectedSubject: 'all',
+      activeDate: getClampedToday(),
+      pendingDeleteId: null
+    };
+
+    function getClampedToday() {
+      const now = new Date();
+      const iso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+      if (iso < '2026-12-20') return '2026-12-20';
+      if (iso > '2027-01-19') return '2027-01-19';
+      return iso;
+    }
+
+    function formatArabicDate(iso) {
+      const d = new Date(iso + 'T00:00:00');
+      const days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+      return `${days[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1}`;
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed.tasks) && parsed.tasks.length > 0) {
+            state.tasks = parsed.tasks;
+            return;
+          }
+        }
+      } catch (e) {}
+      state.tasks = INITIAL_TASKS.map(t => ({ ...t, done: false, carriedFrom: null }));
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ tasks: state.tasks }));
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem(THEME_KEY, theme);
+      document.getElementById('themeToggleBtn').textContent = theme === 'dark' ? '☀️ الوضع الفاتح' : '🌙 الوضع الداكن';
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function getNextValidDate(startIso, maxIso) {
+      const idx = ALL_DATES.indexOf(startIso);
+      if (idx === -1) return startIso;
+      for (let i = idx; i < ALL_DATES.length; i++) {
+        const cand = ALL_DATES[i];
+        if (cand >= maxIso) break;
+        return cand;
+      }
+      const examIdx = ALL_DATES.indexOf(maxIso);
+      return examIdx > 0 ? ALL_DATES[examIdx - 1] : startIso;
+    }
+
+    function autoCarryOver(silent = false) {
+      let moved = 0;
+      const today = state.activeDate;
+      state.tasks.forEach(t => {
+        if (!t.done && t.date < today) {
+          const examDate = SUBJECTS[t.subject]?.exam || '2027-01-19';
+          if (today < examDate) {
+            const target = getNextValidDate(today, examDate);
+            if (target !== t.date) {
+              if (!t.carriedFrom) t.carriedFrom = t.date;
+              t.date = target;
+              moved++;
+            }
+          }
+        }
+      });
+      if (moved > 0) {
+        saveState();
+        if (!silent) showToast(`تم ترحيل ${moved} مهمة تلقائياً لليوم التالي`);
+      }
+      return moved;
+    }
+
+    function rebalanceTasks() {
+      const today = state.activeDate;
+      let moved = 0;
+      const MAX_PER_DAY = 5;
+      const dayCounts = {};
+      ALL_DATES.forEach(d => dayCounts[d] = 0);
+      state.tasks.forEach(t => { if (!t.done) dayCounts[t.date] = (dayCounts[t.date] || 0) + 1; });
+
+      ALL_DATES.forEach(d => {
+        if (d < today) return;
+        const tasksOnDay = state.tasks.filter(t => !t.done && t.date === d);
+        if (tasksOnDay.length > MAX_PER_DAY) {
+          for (const task of tasksOnDay.slice().reverse()) {
+            if (dayCounts[d] <= MAX_PER_DAY) break;
+            const examDate = SUBJECTS[task.subject].exam;
+            const curIdx = ALL_DATES.indexOf(d);
+            for (let i = curIdx + 1; i < ALL_DATES.length; i++) {
+              const cand = ALL_DATES[i];
+              if (cand >= examDate) break;
+              if ((dayCounts[cand] || 0) < MAX_PER_DAY) {
+                if (!task.carriedFrom) task.carriedFrom = task.date;
+                dayCounts[d]--;
+                task.date = cand;
+                dayCounts[cand] = (dayCounts[cand] || 0) + 1;
+                moved++;
+                break;
+              }
+            }
+          }
+        }
+      });
+
+      if (moved > 0) {
+        saveState();
+        render();
+        showToast(`تمت إعادة توازن ${moved} مهمة لتخفيف الضغط ⚖️`);
+      } else {
+        showToast('الجدول متوازن بالفعل! مفيش أيام مضغوطة ✅');
+      }
+    }
+
+    function shiftTaskDate(id, delta) {
+      const task = state.tasks.find(t => t.id === id);
+      if (!task) return;
+      const idx = ALL_DATES.indexOf(task.date);
+      const nextIdx = idx + delta;
+      if (nextIdx < 0 || nextIdx >= ALL_DATES.length) {
+        showToast('لا يمكن النقل خارج نطاق الجدول');
+        return;
+      }
+      const targetDate = ALL_DATES[nextIdx];
+      const examDate = SUBJECTS[task.subject].exam;
+      if (targetDate >= examDate && delta > 0) {
+        showToast('تنبيه: ده يوم الامتحان أو بعده!');
+      }
+      task.date = targetDate;
+      saveState();
+      render();
+      showToast(`نُقلت المهمة إلى ${formatArabicDate(targetDate)}`);
+    }
+
+    function toggleTask(id) {
+      const task = state.tasks.find(t => t.id === id);
+      if (!task) return;
+      task.done = !task.done;
+      if (task.done) task.carriedFrom = null;
+      saveState();
+      render();
+    }
+
+    function openDeleteModal(id) {
+      const task = state.tasks.find(t => t.id === id);
+      if (!task) return;
+      state.pendingDeleteId = id;
+      document.getElementById('deleteModalText').textContent = `هل أنت متأكد من حذف المهمة: "${task.title}"؟`;
+      document.getElementById('deleteModal').classList.add('open');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
+
+    function createTaskHTML(task, showDateBadge = false) {
+      const sub = SUBJECTS[task.subject];
+      return `
+        <div class="task-item ${task.done ? 'done' : ''}">
+          <div class="task-left">
+            <button class="task-checkbox" onclick="toggleTask('${task.id}')" aria-label="تحديد كمكتمل">
+              ${task.done ? '✓' : ''}
+            </button>
+            <div class="task-content">
+              <div class="task-title">${escapeHtml(task.title)}</div>
+              <div class="task-badges">
+                <span class="sub-badge" style="background:${sub.color}">${sub.name}</span>
+                ${showDateBadge ? `<span class="meta-badge">📅 ${formatArabicDate(task.date)}</span>` : ''}
+                ${task.carriedFrom && !task.done ? `<span class="meta-badge carried-badge">⏳ مرحّلة من ${formatArabicDate(task.carriedFrom)}</span>` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="task-actions">
+            <button class="icon-btn" onclick="shiftTaskDate('${task.id}', -1)" title="تقديم ليوم سابق">→</button>
+            <button class="icon-btn" onclick="shiftTaskDate('${task.id}', 1)" title="ترحيل ليوم تالٍ">←</button>
+            <button class="icon-btn delete-btn" onclick="openDeleteModal('${task.id}')" title="حذف المهمة">×</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStats() {
+      const total = state.tasks.length;
+      const done = state.tasks.filter(t => t.done).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('overallStatsText').textContent = `${done} / ${total} (${pct}%)`;
+      document.getElementById('overallProgressBar').style.width = `${pct}%`;
+
+      const todayTasks = state.tasks.filter(t => t.date === state.activeDate && !t.done).length;
+      const carriedTasks = state.tasks.filter(t => !t.done && (t.carriedFrom || t.date < state.activeDate)).length;
+      document.getElementById('todayCount').textContent = todayTasks;
+      document.getElementById('carriedCount').textContent = carriedTasks;
+
+      document.getElementById('carryStatusText').textContent = carriedTasks > 0
+        ? `⏳ يوجد ${carriedTasks} مهمة مرحّلة`
+        : `✅ ماشي على الخطة بدون تراكم`;
+
+      const grid = document.getElementById('subjectsGrid');
+      grid.innerHTML = Object.values(SUBJECTS).map(sub => {
+        const sTasks = state.tasks.filter(t => t.subject === sub.id);
+        const sDone = sTasks.filter(t => t.done).length;
+        const sPct = sTasks.length ? Math.round((sDone / sTasks.length) * 100) : 0;
+        const diffDays = Math.ceil((new Date(sub.exam + 'T00:00:00') - new Date(state.activeDate + 'T00:00:00')) / 86400000);
+        const countLabel = diffDays > 0 ? `باقي ${diffDays} يوم` : (diffDays === 0 ? 'اليوم!' : 'تم الامتحان');
+        return `
+          <div class="subject-card" onclick="jumpToSubject('${sub.id}')">
+            <div class="subject-card-top">
+              <span><span class="subject-dot" style="background:${sub.color}"></span>${sub.name}</span>
+              <span>${sPct}%</span>
+            </div>
+            <div class="subject-meta">الامتحان ${sub.exam.slice(8)}/${sub.exam.slice(5,7)} • ${countLabel}</div>
+            <div class="mini-track">
+              <div class="mini-fill" style="width:${sPct}%; background:${sub.color}"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function jumpToSubject(subId) {
+      state.activeTab = 'subject';
+      state.selectedSubject = subId;
+      render();
+    }
+
+    function renderFilterPills() {
+      const wrap = document.getElementById('subjectFilterPills');
+      if (state.activeTab !== 'subject') {
+        wrap.style.display = 'none';
+        return;
+      }
+      wrap.style.display = 'flex';
+      const pills = [{ id: 'all', name: 'كل المواد' }, ...Object.values(SUBJECTS)];
+      wrap.innerHTML = pills.map(p => `
+        <button class="pill ${state.selectedSubject === p.id ? 'active' : ''}" onclick="setSubjectFilter('${p.id}')">
+          ${p.name}
+        </button>
+      `).join('');
+    }
+
+    function setSubjectFilter(id) {
+      state.selectedSubject = id;
+      render();
+    }
+
+    function renderContent() {
+      const area = document.getElementById('contentArea');
+
+      if (state.activeTab === 'timeline') {
+        area.innerHTML = ALL_DATES.map(dateIso => {
+          const dayTasks = state.tasks.filter(t => t.date === dateIso);
+          const note = DAY_NOTES[dateIso];
+          const isToday = dateIso === state.activeDate;
+          const doneCount = dayTasks.filter(t => t.done).length;
+
+          return `
+            <section class="day-card ${isToday ? 'is-today' : ''} ${note?.type === 'exam' ? 'is-exam' : ''}">
+              <div class="day-header">
+                <div class="day-title">
+                  <span>${formatArabicDate(dateIso)}</span>
+                  ${isToday ? '<span class="day-tag tag-today">اليوم</span>' : ''}
+                  ${note ? `<span class="day-tag tag-${note.type}">${note.tag}</span>` : ''}
+                </div>
+                <span style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">
+                  ${dayTasks.length ? `${doneCount}/${dayTasks.length} مكتمل` : '—'}
+                </span>
+              </div>
+              <div class="day-body">
+                ${dayTasks.length
+                  ? dayTasks.map(t => createTaskHTML(t, false)).join('')
+                  : '<div class="day-empty">لا توجد مهام مجدولة في هذا اليوم ✨</div>'
+                }
+              </div>
+            </section>
+          `;
+        }).join('');
+      } else if (state.activeTab === 'today') {
+        const dayTasks = state.tasks.filter(t => t.date === state.activeDate);
+        const note = DAY_NOTES[state.activeDate];
+        area.innerHTML = `
+          <section class="day-card is-today">
+            <div class="day-header">
+              <div class="day-title">
+                <span>🎯 مهام ${formatArabicDate(state.activeDate)}</span>
+                ${note ? `<span class="day-tag tag-${note.type}">${note.tag}</span>` : ''}
+              </div>
+              <span style="font-size:0.82rem; color:var(--text-muted); font-weight:700;">
+                ${dayTasks.filter(t => t.done).length}/${dayTasks.length} مكتمل
+              </span>
+            </div>
+            <div class="day-body">
+              ${dayTasks.length
+                ? dayTasks.map(t => createTaskHTML(t, false)).join('')
+                : '<div class="day-empty">لا توجد مهام لليوم 🌟</div>'
+              }
+            </div>
+          </section>
+        `;
+      } else if (state.activeTab === 'subject') {
+        const filtered = state.selectedSubject === 'all'
+          ? state.tasks
+          : state.tasks.filter(t => t.subject === state.selectedSubject);
+        const sorted = [...filtered].sort((a, b) => a.date.localeCompare(b.date));
+        area.innerHTML = `
+          <div class="day-card">
+            <div class="day-body">
+              ${sorted.length
+                ? sorted.map(t => createTaskHTML(t, true)).join('')
+                : '<div class="day-empty">لا توجد مهام في هذه المادة</div>'
+              }
+            </div>
+          </div>
+        `;
+      } else if (state.activeTab === 'overdue') {
+        const list = state.tasks.filter(t => !t.done && (t.carriedFrom || t.date < state.activeDate));
+        area.innerHTML = `
+          <div class="notice">
+            <span>أي مهمة لم تنتهِ في يومها بتترحل تلقائياً لأقرب يوم متاح قبل الامتحان.</span>
+            <button class="btn btn-primary" onclick="rebalanceTasks()">⚖️ إعادة توازن الآن</button>
+          </div>
+          <div class="day-card">
+            <div class="day-body">
+              ${list.length
+                ? list.map(t => createTaskHTML(t, true)).join('')
+                : '<div class="day-empty">عاش جداً! مفيش أي مهام متأخرة أو مرحّلة 🎉</div>'
+              }
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function render() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+      });
+      document.getElementById('activeDateInput').value = state.activeDate;
+      renderStats();
+      renderFilterPills();
+      renderContent();
+    }
+
+    function initModals() {
+      const sel = document.getElementById('newTaskSubject');
+      sel.innerHTML = Object.values(SUBJECTS).map(s => `<option value="${s.id}">${s.fullName}</option>`).join('');
+
+      document.getElementById('addTaskBtn').addEventListener('click', () => {
+        document.getElementById('newTaskTitle').value = '';
+        document.getElementById('newTaskDate').value = state.activeDate;
+        document.getElementById('addModal').classList.add('open');
+      });
+
+      document.getElementById('cancelAddBtn').addEventListener('click', () => {
+        document.getElementById('addModal').classList.remove('open');
+      });
+
+      document.getElementById('confirmAddBtn').addEventListener('click', () => {
+        const title = document.getElementById('newTaskTitle').value.trim();
+        const subject = document.getElementById('newTaskSubject').value;
+        const date = document.getElementById('newTaskDate').value;
+        if (!title || !date) {
+          showToast('من فضلك اكتب عنوان المهمة والتاريخ');
+          return;
+        }
+        state.tasks.push({
+          id: 'custom_' + Date.now(),
+          subject,
+          date,
+          title,
+          done: false,
+          carriedFrom: null
+        });
+        saveState();
+        document.getElementById('addModal').classList.remove('open');
+        render();
+        showToast('تمت إضافة المهمة بنجاح ✅');
+      });
+
+      document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
+        state.pendingDeleteId = null;
+        document.getElementById('deleteModal').classList.remove('open');
+      });
+
+      document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+        if (state.pendingDeleteId) {
+          state.tasks = state.tasks.filter(t => t.id !== state.pendingDeleteId);
+          state.pendingDeleteId = null;
+          saveState();
+          render();
+          showToast('تم حذف المهمة');
+        }
+        document.getElementById('deleteModal').classList.remove('open');
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.tab;
+        render();
+      });
+    });
+
+    document.getElementById('activeDateInput').addEventListener('change', (e) => {
+      if (!e.target.value) return;
+      state.activeDate = e.target.value;
+      autoCarryOver(false);
+      render();
+    });
+
+    document.getElementById('resetTodayBtn').addEventListener('click', () => {
+      state.activeDate = getClampedToday();
+      autoCarryOver(false);
+      render();
+    });
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    document.getElementById('rebalanceBtn').addEventListener('click', rebalanceTasks);
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ tasks: state.tasks }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `finals-plan-backup-${state.activeDate}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تحميل النسخة الاحتياطية 💾');
+    });
+
+    document.getElementById('importBtn').addEventListener('click', () => {
+      document.getElementById('importFile').click();
+    });
+
+    document.getElementById('importFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (Array.isArray(parsed.tasks)) {
+            state.tasks = parsed.tasks;
+            saveState();
+            render();
+            showToast('تمت استعادة النسخة الاحتياطية بنجاح ✅');
+          } else {
+            showToast('صيغة الملف غير صحيحة');
+          }
+        } catch {
+          showToast('فشل قراءة الملف');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      if (confirm('هل أنت متأكد من إعادة الجدول للوضع الافتراضي ومسح كل التغييرات؟')) {
+        state.tasks = INITIAL_TASKS.map(t => ({ ...t, done: false, carriedFrom: null }));
+        saveState();
+        render();
+        showToast('تمت إعادة ضبط الجدول 🔄');
+      }
+    });
+
+    const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
+    applyTheme(savedTheme);
+    loadState();
+    initModals();
+    autoCarryOver(true);
+    render();
+  </script>
+</body>
+</html>
